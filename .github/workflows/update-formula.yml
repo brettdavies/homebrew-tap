@@ -180,7 +180,7 @@ jobs:
           # the pair is read back: a sed that matched nothing exits 0.
           while read -r sha asset; do
             sed -i "\#/releases/download/v${VERSION}/${asset}\"#{ n; s|sha256 \".*\"|sha256 \"${sha}\"| }" "$F"
-            if ! grep -A1 -F "/releases/download/v${VERSION}/${asset}\"" "$F" | grep -qF "sha256 \"${sha}\""; then
+            if ! grep -qF "sha256 \"${sha}\"" <<<"$(grep -A1 -F "/releases/download/v${VERSION}/${asset}\"" "$F")"; then
               echo "::error title=checksum-not-pinned::${F} does not pin ${asset} to its checksum after the rewrite, because the line under that archive's url is not its sha256 line. Nothing was pushed. Put each url line directly above its sha256 line, through a pull request to dev, then run: gh workflow run update-formula.yml --repo ${GITHUB_REPOSITORY} -f formula=${FORMULA} -f version=${VERSION} -f repo=${REPO}. See ${DOCS}#checksum-not-pinned"
               exit 1
             fi

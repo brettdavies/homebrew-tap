@@ -111,7 +111,7 @@ tap_slug="${tap_owner}/${tap_name}"
 # upcoming HOMEBREW_REQUIRE_TAP_TRUST default flip. The `brew trust`
 # command shipped in Homebrew 5.1.14-141 (Homebrew/brew#22472); silently
 # skip when the local brew is older.
-if brew commands --quiet 2>/dev/null | grep -qx trust
+if grep -qx trust < <(brew commands --quiet 2>/dev/null)
 then
   brew trust --tap "${tap_slug}" >/dev/null
 fi
