@@ -21,12 +21,12 @@ class XurlRs < Formula
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.9.2/xurl-rs-aarch64-apple-darwin.tar.gz"
-      sha256 "38359fc43093c4c74db33e8eaee9a4c18659b1290870a7d186d283f91e4fa8bd"
+      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.10.0/xurl-rs-aarch64-apple-darwin.tar.gz"
+      sha256 "edc2d2ec73154092cb4589186b0dfdf8699ebef6c3dbf591d7553372649a8955"
     end
     on_intel do
-      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.9.2/xurl-rs-x86_64-apple-darwin.tar.gz"
-      sha256 "907e5fa1539eddfec922b3a89e83783a65dfbfbed0a125cab4f6dcf18446110b"
+      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.10.0/xurl-rs-x86_64-apple-darwin.tar.gz"
+      sha256 "8f9e86378cec88a99b42e5a3f1f864e4886b54eacafd1114fe31929f3be35c66"
     end
   end
 
@@ -34,12 +34,12 @@ class XurlRs < Formula
   # Homebrew.
   on_linux do
     on_arm do
-      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.9.2/xurl-rs-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a82034e1bccae9727e2116df44f69c28fa6d9ddda8754449a2e57c2c0755fc0b"
+      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.10.0/xurl-rs-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "5f4fa6a8a6b54ee35f7c44cd68e37a046687974c236ae9d054a0b4a29e719816"
     end
     on_intel do
-      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.9.2/xurl-rs-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "e17dc2adcf8bed10b08a85102a12edcb8dd63c1ecedb1b0de4c419d77c3d42d2"
+      url "https://github.com/brettdavies/xurl-rs/releases/download/v4.10.0/xurl-rs-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "49b38df3cac98fe834887c1ac471cca3fe2be68d25fc3e968283a1eb4bf7b83c"
     end
   end
 
