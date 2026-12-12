@@ -420,13 +420,17 @@ but are blocked from `main` by `guard-main-docs.yml`, so the cherry-pick sees th
 Resolution (the standard `git rm` is denied by repo policy; use the plumbing form):
 
 ```bash
-# 1. Mark every unmerged guarded path as deleted in the index.
-git update-index --remove $(git diff --name-only --diff-filter=U)
-
-# 2. Trash the orphan worktree files left by the rename target side.
+# 1. Trash the worktree file of every unmerged guarded path, listed by
+#    `git diff --name-only --diff-filter=U`. Modify/delete and rename/delete conflicts
+#    both leave one behind.
 #    `trash` is a zsh alias to `gio trash`; xargs does not expand aliases,
 #    so call `gio trash` directly when piping or batching.
 gio trash docs/plans/<leftover-paths>.md
+
+# 2. Mark every unmerged guarded path as deleted in the index. Step 1 comes first:
+#    `--remove` drops a path only when its file is gone, and stages a file that is
+#    still there as an add.
+git update-index --remove $(git diff --name-only --diff-filter=U)
 
 # 3. Continue the cherry-pick.
 git cherry-pick --continue --no-edit
