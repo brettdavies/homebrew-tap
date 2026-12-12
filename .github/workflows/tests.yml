@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@d482da0e602890d3160aade42e72c8556103bf04 # 2026.10.26.1
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -89,7 +89,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       # Comma-separated, tap-qualified testing formulae (e.g.
-      # "brettdavies/tap/xurl-rs,brettdavies/tap/bird"). `brew test-bot
+      # "brettdavies/tap/xurl-rs,brettdavies/tap/agentnative"). `brew test-bot
       # --testing-formulae=` is a comma_array (see
       # Library/Homebrew/dev-cmd/test-bot.rb). Excludes any formula
       # pre-seeded with the v0.0.0 placeholder: its tarball or archives do not
@@ -189,7 +189,7 @@ jobs:
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
-        uses: Homebrew/actions/setup-homebrew@d482da0e602890d3160aade42e72c8556103bf04 # 2026.10.26.1
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
