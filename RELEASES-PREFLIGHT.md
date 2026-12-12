@@ -193,7 +193,7 @@ These items duplicate steps in `RELEASES.md` deliberately: easy to skip, expensi
 
   ```bash
   GUARDED="$(scripts/release/guarded-paths.sh)"
-  git diff origin/main..HEAD --name-only | grep -E "$GUARDED" && echo "LEAKED: reset and redo" || echo "(clean)"
+  : "${GUARDED:?}" && { git diff origin/main..HEAD --name-only | grep -E "$GUARDED" && echo "LEAKED: reset and redo" || echo "(clean)"; }
   ```
 
 - [ ] **Every doc this release adds to `main` is meant to ship.** The leak check is blind to a category nobody
@@ -202,7 +202,7 @@ These items duplicate steps in `RELEASES.md` deliberately: easy to skip, expensi
   added, where rename detection would report it as a rename and the `A` filter would drop it.
 
   ```bash
-  git diff --no-renames origin/main..HEAD --diff-filter=A --name-only | grep -E '(^docs/|\.md$)' | grep -Ev "$GUARDED"
+  : "${GUARDED:?}" && git diff --no-renames origin/main..HEAD --diff-filter=A --name-only | grep -E '(^docs/|\.md$)' | grep -Ev "$GUARDED"
   ```
 
 - [ ] Required status checks defined in `.github/rulesets/protect-main.json` match the actual job names emitted by

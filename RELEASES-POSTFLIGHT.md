@@ -85,8 +85,9 @@ Run after a `release/<slug>` → `main` PR merges (workflow, script, or consumer
 - [ ] **The promoted change is live on `main`.** `git diff origin/main..<release-branch-base> --stat` is empty for the
   intended files; what merged matches what the release branch carried. For a workflow change, the live file on `main`
   (`git show origin/main:.github/workflows/<file>`) reflects the new content.
-- [ ] **No guarded paths leaked to `main`.** With `GUARDED="$(scripts/release/guarded-paths.sh)"`, `git ls-tree -r
-  --name-only origin/main | grep -E "$GUARDED"` returns nothing; `guard-main-docs.yml` should have blocked any
+- [ ] **No guarded paths leaked to `main`.** With `GUARDED="$(scripts/release/guarded-paths.sh)"`,
+  `: "${GUARDED:?}" && git ls-tree -r --name-only origin/main | grep -E "$GUARDED"` returns nothing;
+  `guard-main-docs.yml` should have blocked any
   engineering-doc or dev-only file from reaching `main`. The set resolves from the workflow, never from an inline
   pattern.
 - [ ] **Last-good identifier recorded.** The `main` SHA from before the merge (`git rev-parse origin/main` taken
