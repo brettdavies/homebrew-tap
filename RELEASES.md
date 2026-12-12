@@ -421,8 +421,8 @@ Resolution (the standard `git rm` is denied by repo policy; use the plumbing for
 
 ```bash
 # 1. Trash the worktree file of every unmerged guarded path, listed by
-#    `git diff --name-only --diff-filter=U`. Modify/delete and rename/delete conflicts
-#    both leave one behind.
+#    `git diff --name-only --diff-filter=U | grep -E "$(scripts/release/guarded-paths.sh)"`.
+#    Modify/delete and rename/delete conflicts both leave one behind.
 #    `trash` is a zsh alias to `gio trash`; xargs does not expand aliases,
 #    so call `gio trash` directly when piping or batching.
 gio trash docs/plans/<leftover-paths>.md
@@ -437,8 +437,8 @@ git cherry-pick --continue --no-edit
 ```
 
 Repeat per conflicting commit. After all picks land, run `git ls-files | grep -E "$(scripts/release/guarded-paths.sh)"`.
-If anything remains, drop it with the same two-step pattern and commit as `chore(release): drop stray plan spikes from
-cherry-pick rename detection` before step 4's leak check.
+If anything remains, drop it with the same two-step pattern, passing the stray paths to both commands, and commit as
+`chore(release): drop stray plan spikes from cherry-pick rename detection` before step 4's leak check.
 
 ### After a formula bump lands on main
 
