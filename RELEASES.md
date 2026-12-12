@@ -174,9 +174,9 @@ gives the command that recovers; a command that still holds a `<placeholder>` is
 
 #### `invalid-input`
 
-The dispatch named a formula outside the allowlist (`xurl-rs`, `bird`, `agentnative`), a version that is not `X.Y.Z`
-without a `v`, a repo that is not `brettdavies/<name>`, or a formula with no file in the tap. Dispatch again with the
-field fixed; the annotation fills the version in when the input only adds a `v`.
+The dispatch named a formula outside the allowlist (`xurl-rs`, `agentnative`), a version that is not `X.Y.Z` without a
+`v`, a repo that is not `brettdavies/<name>`, or a formula with no file in the tap. Dispatch again with the field fixed;
+the annotation fills the version in when the input only adds a `v`.
 
 #### `repo-mismatch`
 
@@ -266,7 +266,6 @@ formula's `url` lines name and which can differ from the formula's name:
 | Formula       | `repo`                        |
 | ------------- | ----------------------------- |
 | `xurl-rs`     | `brettdavies/xurl-rs`         |
-| `bird`        | `brettdavies/bird`            |
 | `agentnative` | `brettdavies/agentnative-cli` |
 
 A failed run can also be rerun with `gh run rerun <id> --failed`. Runs are titled `Update <formula> to v<version>`,

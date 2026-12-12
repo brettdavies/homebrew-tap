@@ -57,8 +57,8 @@ jobs:
         run: |
           rerun="gh workflow run update-formula.yml --repo ${GITHUB_REPOSITORY}"
           # 1. Formula allowlist (primary security gate)
-          if [[ ! "$FORMULA" =~ ^(xurl-rs|bird|agentnative)$ ]]; then
-            echo "::error title=invalid-input::formula '${FORMULA}' is not one this tap bumps: xurl-rs, bird, or agentnative. Nothing was pushed. Dispatch again with the formula's name: ${rerun} -f formula=<formula> -f version=${VERSION} -f repo=${REPO}. See ${DOCS}#invalid-input"
+          if [[ ! "$FORMULA" =~ ^(xurl-rs|agentnative)$ ]]; then
+            echo "::error title=invalid-input::formula '${FORMULA}' is not one this tap bumps: xurl-rs or agentnative. Nothing was pushed. Dispatch again with the formula's name: ${rerun} -f formula=<formula> -f version=${VERSION} -f repo=${REPO}. See ${DOCS}#invalid-input"
             exit 1
           fi
 

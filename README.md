@@ -1,9 +1,9 @@
 # brettdavies/homebrew-tap
 
-Homebrew formulae for [brettdavies](https://github.com/brettdavies) CLI tools. Each formula (`xurl-rs`, `bird`,
-`agentnative`) installs the archive its source repo's tagged release publishes for the platform, so every install is a
-download and nothing is compiled. A new tool's formula takes the same form from the start, pre-seeded at `v0.0.0` until
-its first release publishes archives.
+Homebrew formulae for [brettdavies](https://github.com/brettdavies) CLI tools. Each formula (`xurl-rs`, `agentnative`)
+installs the archive its source repo's tagged release publishes for the platform, so every install is a download and
+nothing is compiled. A new tool's formula takes the same form from the start, pre-seeded at `v0.0.0` until its first
+release publishes archives.
 
 ## Setup
 
@@ -46,19 +46,6 @@ output. Rust port of [xurl](https://github.com/xdevplatform/xurl) with shell com
 - Source: [brettdavies/xurl-rs](https://github.com/brettdavies/xurl-rs)
 - License: MIT OR Apache-2.0
 - Installs binary `xr`, with `xurl-rs` linked as an alias
-
-### `bird`
-
-```bash
-brew install brettdavies/tap/bird
-```
-
-X API CLI built on `xurl` for authentication and transport. Adds a local entity store, watchlist monitoring, usage
-tracking, thread reconstruction, and structured error output for agents.
-
-- Source: [brettdavies/bird](https://github.com/brettdavies/bird)
-- License: MIT OR Apache-2.0
-- Installs binary `bird`
 
 ### `agentnative`
 
@@ -122,8 +109,8 @@ documentation changes here, are documented in [`RELEASES.md`](./RELEASES.md) and
 
 ## Issues and contributions
 
-- **Bug in a tool itself** (e.g. `xurl-rs` rejects valid input, `bird` returns wrong data, `anc` misclassifies a CLI):
-  open an issue on the source repo linked above.
+- **Bug in a tool itself** (e.g. `xurl-rs` rejects valid input, `anc` misclassifies a CLI): open an issue on the source
+  repo linked above.
 - **Bug in the formula** (formula audit fails, archive missing for a supported platform, install hangs, trust step
   behaves unexpectedly): open an issue on [this tap](https://github.com/brettdavies/homebrew-tap/issues).
 - **Want to add a new formula**: the tap is currently scoped to brettdavies's own CLI tools. PRs that update existing

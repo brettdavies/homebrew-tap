@@ -89,7 +89,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       # Comma-separated, tap-qualified testing formulae (e.g.
-      # "brettdavies/tap/xurl-rs,brettdavies/tap/bird"). `brew test-bot
+      # "brettdavies/tap/xurl-rs,brettdavies/tap/agentnative"). `brew test-bot
       # --testing-formulae=` is a comma_array (see
       # Library/Homebrew/dev-cmd/test-bot.rb). Excludes any formula
       # pre-seeded with the v0.0.0 placeholder: its tarball or archives do not
