@@ -422,21 +422,28 @@ but are blocked from `main` by `guard-main-docs.yml`, so the cherry-pick sees th
 Resolution (the standard `git rm` is denied by repo policy; use the plumbing form):
 
 ```bash
-# 1. Mark every unmerged guarded path as deleted in the index.
-git update-index --remove $(git diff --name-only --diff-filter=U)
+# The unmerged guarded paths, listed once so steps 1 and 2 act on the same set. A real
+# conflict on any other path stays unmerged, and `--continue` stops on it. An empty
+# pattern matches every path, so `:?` ends the listing if the script printed none.
+guarded="$(scripts/release/guarded-paths.sh)"
+conflicts=($(git diff --name-only --diff-filter=U | grep -E "${guarded:?}"))
 
-# 2. Trash the orphan worktree files left by the rename target side.
+# 1. Trash their worktree files. Modify/delete and rename/delete conflicts both leave one.
 #    `trash` is a zsh alias to `gio trash`; xargs does not expand aliases,
 #    so call `gio trash` directly when piping or batching.
-gio trash docs/plans/<leftover-paths>.md
+gio trash "${conflicts[@]}"
+
+# 2. Mark them as deleted in the index. Step 1 comes first: `--remove` drops a path only
+#    when its file is gone, and stages a file that is still there as an add.
+git update-index --remove "${conflicts[@]}"
 
 # 3. Continue the cherry-pick.
 git cherry-pick --continue --no-edit
 ```
 
 Repeat per conflicting commit. After all picks land, run `git ls-files | grep -E "$(scripts/release/guarded-paths.sh)"`.
-If anything remains, drop it with the same two-step pattern and commit as `chore(release): drop stray plan spikes from
-cherry-pick rename detection` before step 4's leak check.
+If anything remains, drop it with the same two-step pattern, passing the stray paths to both commands, and commit as
+`chore(release): drop stray plan spikes from cherry-pick rename detection` before step 4's leak check.
 
 ### After a formula bump lands on main
 
