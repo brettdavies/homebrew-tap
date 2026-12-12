@@ -420,17 +420,20 @@ but are blocked from `main` by `guard-main-docs.yml`, so the cherry-pick sees th
 Resolution (the standard `git rm` is denied by repo policy; use the plumbing form):
 
 ```bash
-# 1. Trash the worktree file of every unmerged guarded path, listed by
-#    `git diff --name-only --diff-filter=U | grep -E "$(scripts/release/guarded-paths.sh)"`.
-#    Modify/delete and rename/delete conflicts both leave one behind.
+# The unmerged guarded paths, listed once so steps 1 and 2 act on the same set. A real
+# conflict on any other path stays unmerged, and `--continue` stops on it. An empty
+# pattern matches every path, so `:?` ends the listing if the script printed none.
+guarded="$(scripts/release/guarded-paths.sh)"
+conflicts=($(git diff --name-only --diff-filter=U | grep -E "${guarded:?}"))
+
+# 1. Trash their worktree files. Modify/delete and rename/delete conflicts both leave one.
 #    `trash` is a zsh alias to `gio trash`; xargs does not expand aliases,
 #    so call `gio trash` directly when piping or batching.
-gio trash docs/plans/<leftover-paths>.md
+gio trash "${conflicts[@]}"
 
-# 2. Mark every unmerged guarded path as deleted in the index. Step 1 comes first:
-#    `--remove` drops a path only when its file is gone, and stages a file that is
-#    still there as an add.
-git update-index --remove $(git diff --name-only --diff-filter=U)
+# 2. Mark them as deleted in the index. Step 1 comes first: `--remove` drops a path only
+#    when its file is gone, and stages a file that is still there as an add.
+git update-index --remove "${conflicts[@]}"
 
 # 3. Continue the cherry-pick.
 git cherry-pick --continue --no-edit
