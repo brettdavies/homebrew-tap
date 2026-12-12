@@ -441,7 +441,8 @@ git update-index --remove "${conflicts[@]}"
 git cherry-pick --continue --no-edit
 ```
 
-Repeat per conflicting commit. After all picks land, run `git ls-files | grep -E "$(scripts/release/guarded-paths.sh)"`.
+Repeat per conflicting commit. After all picks land, run
+`GUARDED="$(scripts/release/guarded-paths.sh)"; : "${GUARDED:?}" && git ls-files | grep -E "$GUARDED"`.
 If anything remains, drop it with the same two-step pattern, passing the stray paths to both commands, and commit as
 `chore(release): drop stray plan spikes from cherry-pick rename detection` before step 4's leak check.
 
