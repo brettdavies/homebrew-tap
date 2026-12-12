@@ -11,7 +11,7 @@
 # Usage:
 #   ./scripts/sync-formulas-to-dev.sh                # sync every formula in Formula/
 #   ./scripts/sync-formulas-to-dev.sh agentnative    # sync one formula
-#   ./scripts/sync-formulas-to-dev.sh agentnative bird
+#   ./scripts/sync-formulas-to-dev.sh agentnative xurl-rs
 #
 # Idempotent: if dev already matches main on the selected formulas, the
 # script exits 0 without creating a branch or PR.
