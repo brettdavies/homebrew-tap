@@ -21,12 +21,12 @@ class Agentnative < Formula
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.2/agentnative-aarch64-apple-darwin.tar.gz"
-      sha256 "e9cc9695172a12710cd74a1080a0ed103ef10a8865dbafce3e347093d752ba4c"
+      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.3/agentnative-aarch64-apple-darwin.tar.gz"
+      sha256 "29f12d4149540ad323089097a1b51cbff584c030b10d7f73ba6ac73c5c6379f4"
     end
     on_intel do
-      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.2/agentnative-x86_64-apple-darwin.tar.gz"
-      sha256 "fe60af24286016f863d0b5fa3728075e56acd87fcfce5cd3adeaf132f253dcaf"
+      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.3/agentnative-x86_64-apple-darwin.tar.gz"
+      sha256 "14c7a25bab82202ec9c78552a561148adbe5c28121a5baf52c2c31b7efacb8cd"
     end
   end
 
@@ -34,12 +34,12 @@ class Agentnative < Formula
   # Homebrew.
   on_linux do
     on_arm do
-      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.2/agentnative-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e9eb60086bc17ca96271591663e8d4f3c6fd017cdcacec4d9237be1ce30f5f8c"
+      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.3/agentnative-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "3903a453b0147370678e130626654ac77a6f5b823e26917a6dfcd5a232301dea"
     end
     on_intel do
-      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.2/agentnative-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "ed6f5dfe7197aec3a7555b3ca847ff2dbb6453ce09025ce3a212e08f87301982"
+      url "https://github.com/brettdavies/agentnative-cli/releases/download/v0.9.3/agentnative-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "5823b61b10ce6fc047975957d14ac3f52c493d2ac67e974873d61b8eda0827e2"
     end
   end
 
